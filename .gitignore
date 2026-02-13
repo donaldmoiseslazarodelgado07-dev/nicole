@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Nicole 💖</title>
+
+<style>
+body{
+    margin:0;
+    padding:0;
+    background: linear-gradient(135deg,#ff758c,#ff7eb3);
+    font-family:'Segoe UI', sans-serif;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    text-align:center;
+}
+
+.card{
+    background:white;
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.3);
+    max-width:420px;
+    position:relative;
+    z-index:2;
+    animation: aparecer 1.5s ease;
+}
+
+h1{color:#ff2e63;}
+p{font-size:18px; min-height:60px;}
+
+button{
+    padding:10px 20px;
+    font-size:18px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    margin:10px;
+    transition:0.3s;
+}
+
+#si{
+    background:#ff2e63;
+    color:white;
+}
+
+#no{
+    background:#444;
+    color:white;
+    position:absolute;
+}
+
+@keyframes aparecer{
+    from{opacity:0; transform:scale(0.8);}
+    to{opacity:1; transform:scale(1);}
+}
+
+/* Corazones */
+.heart{
+    position:absolute;
+    bottom:-20px;
+    font-size:20px;
+    color:#ff2e63;
+    animation: flotar 6s linear infinite;
+}
+
+@keyframes flotar{
+    0%{transform:translateY(0); opacity:1;}
+    100%{transform:translateY(-110vh); opacity:0;}
+}
+
+.final{
+    font-size:22px;
+    color:#ff2e63;
+    animation: latido 1s infinite alternate;
+}
+
+@keyframes latido{
+    from{transform:scale(1);}
+    to{transform:scale(1.1);}
+}
+</style>
+</head>
+
+<body>
+
+<audio autoplay loop>
+<source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+    <h1>Nicole 💖</h1>
+    <p id="texto">Desde que llegaste a mi vida, todo es diferente...</p>
+    <div id="botones">
+        <button id="si">Sí ❤️</button>
+        <button id="no">No 😢</button>
+    </div>
+</div>
+
+<script>
+const texto = document.getElementById("texto");
+const botonNo = document.getElementById("no");
+const botonSi = document.getElementById("si");
+
+texto.innerHTML = "Nicole... ¿Quieres ser mi San Valentín? 💘";
+
+botonNo.addEventListener("mouseover", () => {
+    const x = Math.random() * (window.innerWidth - 100);
+    const y = Math.random() * (window.innerHeight - 50);
+    botonNo.style.left = x + "px";
+    botonNo.style.top = y + "px";
+});
+
+botonSi.addEventListener("click", () => {
+    document.getElementById("botones").style.display="none";
+    texto.innerHTML = "💖 Sabía que dirías que sí 💖";
+    texto.classList.add("final");
+});
+
+function crearCorazon(){
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML="❤";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=(Math.random()*20+10)+"px";
+    heart.style.animationDuration=(Math.random()*3+3)+"s";
+    document.body.appendChild(heart);
+    setTimeout(()=>{heart.remove();},6000);
+}
+
+setInterval(crearCorazon,300);
+</script>
+
+</body>
+</html>
